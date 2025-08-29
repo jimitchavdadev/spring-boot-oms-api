@@ -1,0 +1,32 @@
+= OMS API Documentation
+:doctype: book
+:icons: font
+:source-highlighter: highlightjs
+:toc: left
+:toclevels: 4
+:sectlinks:
+
+[[overview]]
+== Overview
+This document provides documentation for the Order Management System (OMS) API.
+
+[[authentication]]
+=== Authentication
+Authentication is handled via JWT. Obtain a token from the `/auth/signin` endpoint and include it in the `Authorization` header as `Bearer <token>`.
+
+[[api]]
+== API Endpoints
+
+[[api-auth-signup]]
+=== Register User
+A request to register a new user.
+
+==== Request Structure
+include::{snippets}/signup/http-request.adoc[]
+
+==== Response Structure
+include::{snippets}/signup/http-response.adoc[]
+
+==== Example Curl Request
+include::{snippets}/signup/curl-request.adoc[]
+

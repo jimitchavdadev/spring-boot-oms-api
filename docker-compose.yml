@@ -1,0 +1,42 @@
+# NOTE: The 'version' tag is obsolete and has been removed.
+services:
+  # The PostgreSQL Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: oms-postgres-db
+    environment:
+      POSTGRES_DB: assignment
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ''
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # --- ADDED HEALTHCHECK ---
+    # This check waits for the database to be ready to accept connections.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d assignment"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # The OMS API Service
+  app:
+    build: .
+    container_name: oms-api-app
+    depends_on:
+      # --- UPDATED DEPENDENCY CONDITION ---
+      # This tells the 'app' service to wait until the 'db' service's
+      # healthcheck is successful before starting.
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/assignment
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ''
+
+volumes:
+  postgres_data:
